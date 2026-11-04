@@ -22,16 +22,9 @@ These can't be done with the libraries RUSTuTTY is built on:
   connected over SSH-2.
 - **Workarounds for old servers' bugs.** russh makes those choices itself, and
   may refuse very old servers.
-- **Background colour erase, blinking text, right-to-left text, and PuTTY's
-  double-width and line-drawing options.** alacritty_terminal, the terminal
-  library, has no way to do them.
 
 The tools differ too:
 
-- `puttygen` is command line only. There's no key generator window.
-- `pageant` runs in a console with no tray icon.
-- The Rlogin window size is sent without waiting for the server's urgent
-  request.
 - **Help** opens this documentation in your browser, rather than a help file.
 
 ## Different on purpose, for safety
@@ -64,9 +57,7 @@ The tools differ too:
   exchange or host key type RUSTuTTY can use, it isn't connected, and the
   message says which list to change.
 - `Ctrl+Shift+C` and `Ctrl+Shift+V` always work, whatever **CtrlShiftCV** says.
-- Connection sharing works between sessions in one RUSTuTTY. It can't join a
-  connection held by a separate PuTTY, and forwardings on a joining session
-  aren't set up.
-- Copying as rich text keeps the text and font, not its colours.
-- Resizing a session can't change its font.
-- Plink's exit code isn't the remote command's.
+- Connection sharing works between sessions in one RUSTuTTY, forwardings
+  included. It can't join a connection held by a separate PuTTY: that takes
+  passing SSH messages straight through, which russh doesn't allow.
+

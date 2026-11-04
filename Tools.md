@@ -43,8 +43,9 @@ With a command, Plink runs it on the server and shows its output. Without one,
 it gives you a shell in the console. A command gets no terminal unless you add
 `-t`, as with OpenSSH's `ssh`.
 
-Plink's own exit code doesn't yet pass on the remote command's: a script that
-needs to know whether the command worked should check its output.
+Plink exits with the remote command's exit code, as PuTTY's does, so a script
+can tell whether the command worked. A session that ends without one gives 0 if
+it ended normally and 1 if not.
 
     plink -batch admin@server uptime
     plink -N -L 5432:db:5432 user@gateway
@@ -95,8 +96,16 @@ Type commands at the `psftp>` prompt, or put them in a file and pass it with
 
 ## PuTTYgen
 
-PuTTYgen here is command line only, like PuTTY's `puttygen` on Linux. There's
-no window.
+Run on its own, or from the Start menu, PuTTYgen opens PuTTY's key generator
+window. Choose the key type and size, press **Generate**, and the public key
+appears ready to paste into a server's `authorized_keys`. Give it a comment and
+a passphrase, then **Save private key** for a `.ppk` file, or **Save public
+key** for an SSH-2 public key file. **Load** reads a PuTTY or OpenSSH key, to
+change its comment or passphrase. **Conversions** exports it as an OpenSSH key.
+`puttygen key.ppk` opens the window with that key loaded.
+
+With options, PuTTYgen works on the command line instead, like PuTTY's
+`puttygen` on Linux:
 
 | To | Run |
 | --- | --- |
@@ -117,11 +126,20 @@ RSA keys must be at least 2048 bits. ECDSA keys are 256, 384 or 521 bits.
 
 ## Pageant
 
-    pageant key.ppk [more keys]
+    pageant [key.ppk ...] [-c command [arguments]]
 
-Pageant asks for each key's passphrase in its console, then keeps the keys
-unlocked for RUSTuTTY, PuTTY, and any other program that uses Pageant. Leave
-the console open while you need them. Closing it, or pressing `Ctrl+C`, forgets
-the keys.
+Pageant keeps your keys unlocked for RUSTuTTY, PuTTY, and any other program
+that uses Pageant, so you type each passphrase once. As PuTTY's does, it sits
+in the notification area. Its menu has:
 
-There's no tray icon. Only programs running as you can use the keys.
+- **View Keys**: the keys held, with their fingerprints and comments, to add
+  to or remove from. Double-clicking the icon opens it too.
+- **Add Key**: pick a key file. An encrypted one asks for its passphrase.
+- **New Session** and **Saved Sessions**: open RUSTuTTY.
+- **Exit**: forgets every key.
+
+Key files on the command line are added as it starts. Running `pageant` with
+keys while it's already running hands them to the one running. `-c` runs a
+command once the keys are in, such as a script that needs them.
+
+Only programs running as you can use the keys.
